@@ -1,0 +1,329 @@
+{
+  "metadata": {
+    "author": "Abebe Getachew",
+    "student_id": "0044/16",
+    "institution": "Kombolcha Institute of Technology",
+    "course": "Fundamentals of Machine Learning \u00b7 Chapter 4",
+    "seed": 4416,
+    "datasets": {
+      "part_a_selection": "Breast Cancer Wisconsin (569 x 30, 2 classes)",
+      "part_b_extraction": "Handwritten Digits (1797 x 64, 10 classes)",
+      "part_b2_lda_vs_pca": "Iris (150 x 4, 3 classes)",
+      "part_b7_ica": "Synthetic 3-source mixture (FM chirp, triangle, square-cosine)"
+    }
+  },
+  "a1_variance": {
+    "threshold": 0.02,
+    "kept_count": 15,
+    "dropped_count": 15,
+    "dropped": [
+      "mean smoothness",
+      "mean symmetry",
+      "radius error",
+      "texture error",
+      "perimeter error",
+      "area error",
+      "smoothness error",
+      "compactness error",
+      "concavity error",
+      "concave points error",
+      "symmetry error",
+      "fractal dimension error",
+      "worst area",
+      "worst symmetry",
+      "worst fractal dimension"
+    ],
+    "lowest_5_variances": {
+      "concavity error": 0.0058,
+      "area error": 0.0072,
+      "fractal dimension error": 0.0084,
+      "perimeter error": 0.0091,
+      "radius error": 0.0101
+    },
+    "highest_5_variances": {
+      "mean perimeter": 0.0282,
+      "worst radius": 0.0296,
+      "mean concavity": 0.0349,
+      "mean concave points": 0.0372,
+      "worst concave points": 0.051
+    }
+  },
+  "a2_correlation": {
+    "threshold": 0.9,
+    "dropped_count": 10,
+    "dropped": [
+      "area error",
+      "mean area",
+      "mean concave points",
+      "mean perimeter",
+      "perimeter error",
+      "worst area",
+      "worst concave points",
+      "worst perimeter",
+      "worst radius",
+      "worst texture"
+    ],
+    "top_pairs": {
+      "mean radius & mean perimeter": 0.998,
+      "worst radius & worst perimeter": 0.994,
+      "mean radius & mean area": 0.987,
+      "mean perimeter & mean area": 0.987,
+      "worst radius & worst area": 0.984,
+      "worst perimeter & worst area": 0.978,
+      "radius error & perimeter error": 0.973,
+      "mean perimeter & worst perimeter": 0.97,
+      "mean radius & worst radius": 0.97,
+      "mean perimeter & worst radius": 0.969
+    }
+  },
+  "a3_univariate_top8": {
+    "anova": [
+      "mean radius",
+      "mean perimeter",
+      "mean area",
+      "mean concave points",
+      "worst radius",
+      "worst perimeter",
+      "worst area",
+      "worst concave points"
+    ],
+    "chi2": [
+      "mean area",
+      "mean concavity",
+      "mean concave points",
+      "worst radius",
+      "worst perimeter",
+      "worst area",
+      "worst concavity",
+      "worst concave points"
+    ],
+    "mutual_info": [
+      "mean radius",
+      "mean perimeter",
+      "mean concavity",
+      "mean concave points",
+      "worst radius",
+      "worst perimeter",
+      "worst area",
+      "worst concave points"
+    ]
+  },
+  "a3_consensus": [
+    "mean concave points",
+    "worst area",
+    "worst concave points",
+    "worst perimeter",
+    "worst radius"
+  ],
+  "a4_rfe_top8": [
+    "mean concave points",
+    "radius error",
+    "area error",
+    "worst radius",
+    "worst texture",
+    "worst perimeter",
+    "worst area",
+    "worst concave points"
+  ],
+  "a5_embedded": {
+    "l1_kept_count": 9,
+    "l1_kept": [
+      "mean texture",
+      "mean concave points",
+      "radius error",
+      "worst radius",
+      "worst texture",
+      "worst smoothness",
+      "worst concavity",
+      "worst concave points",
+      "worst symmetry"
+    ],
+    "l1_dropped": [
+      "mean radius",
+      "mean perimeter",
+      "mean area",
+      "mean smoothness",
+      "mean compactness",
+      "mean concavity",
+      "mean symmetry",
+      "mean fractal dimension",
+      "texture error",
+      "perimeter error",
+      "area error",
+      "smoothness error",
+      "compactness error",
+      "concavity error",
+      "concave points error",
+      "symmetry error",
+      "fractal dimension error",
+      "worst perimeter",
+      "worst area",
+      "worst compactness",
+      "worst fractal dimension"
+    ],
+    "rf_top8": [
+      "worst area",
+      "worst radius",
+      "mean concave points",
+      "worst concave points",
+      "worst perimeter",
+      "mean area",
+      "worst concavity",
+      "mean radius"
+    ],
+    "rf_top5_scores": {
+      "worst perimeter": 0.1062,
+      "worst concave points": 0.1099,
+      "mean concave points": 0.1103,
+      "worst radius": 0.1204,
+      "worst area": 0.1246
+    }
+  },
+  "a6_selection_accuracy": {
+    "All 30 features (Baseline)": [
+      0.9622,
+      0.0204
+    ],
+    "Variance threshold (15 kept)": [
+      0.9613,
+      0.0163
+    ],
+    "Correlation filter (20 kept)": [
+      0.9543,
+      0.0171
+    ],
+    "ANOVA top-8": [
+      0.9508,
+      0.0209
+    ],
+    "Chi-square top-8": [
+      0.9455,
+      0.0232
+    ],
+    "Mutual-info top-8": [
+      0.9517,
+      0.022
+    ],
+    "RFE (LogReg) top-8": [
+      0.9569,
+      0.0217
+    ],
+    "L1-Logistic selector": [
+      0.9604,
+      0.023
+    ],
+    "RF-importance top-8": [
+      0.9508,
+      0.022
+    ]
+  },
+  "a6_k_curve": {
+    "1": 0.8743,
+    "2": 0.9236,
+    "3": 0.9349,
+    "5": 0.9429,
+    "8": 0.9508,
+    "12": 0.9446,
+    "16": 0.9534,
+    "20": 0.9613,
+    "25": 0.9613,
+    "30": 0.9622
+  },
+  "b1_pca_variance_components": {
+    "90": 31,
+    "95": 40,
+    "99": 54
+  },
+  "b1_pca_accuracy": {
+    "64_original": [
+      0.9702,
+      0.0101
+    ],
+    "2": [
+      0.5437,
+      0.0171
+    ],
+    "5": [
+      0.8141,
+      0.0241
+    ],
+    "10": [
+      0.8865,
+      0.0232
+    ],
+    "16": [
+      0.9407,
+      0.0122
+    ],
+    "25": [
+      0.9513,
+      0.0098
+    ],
+    "31": [
+      0.9594,
+      0.0087
+    ],
+    "40": [
+      0.9647,
+      0.0092
+    ],
+    "50": [
+      0.9672,
+      0.0092
+    ],
+    "64": [
+      0.9699,
+      0.0103
+    ]
+  },
+  "b2_iris_2d": {
+    "lda_explained_ratio": [
+      0.9912,
+      0.0088
+    ],
+    "lda_accuracy": [
+      0.98,
+      0.0221
+    ],
+    "pca_accuracy": [
+      0.9167,
+      0.0543
+    ]
+  },
+  "b5_reconstruction_mse": {
+    "AE_2": 0.0542,
+    "PCA_2": 0.0529,
+    "AE_16": 0.0164,
+    "PCA_16": 0.0117
+  },
+  "b6_embedding_quality": {
+    "PCA (2-D)": {
+      "trustworthiness": 0.8168,
+      "knn_accuracy": 0.5615
+    },
+    "Isomap (2-D)": {
+      "trustworthiness": 0.8784,
+      "knn_accuracy": 0.8002
+    },
+    "t-SNE (2-D)": {
+      "trustworthiness": 0.9839,
+      "knn_accuracy": 0.97
+    },
+    "Autoencoder (2-D)": {
+      "trustworthiness": 0.8122,
+      "knn_accuracy": 0.5806
+    }
+  },
+  "b7_ica_correlation": {
+    "ICA": [
+      0.9943,
+      0.9867,
+      1.0
+    ],
+    "PCA": [
+      0.8139,
+      0.9013,
+      0.7728
+    ]
+  }
+}
